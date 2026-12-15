@@ -1,0 +1,40 @@
+{
+  "name": "mykaleidoscope-automation-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript end-to-end tests for the Kaleidoscope applicant journey, built with the page object model and reported with Allure.",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:e2e": "playwright test --grep @e2e",
+    "test:headed": "playwright test --headed",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "npm run typecheck && npm run lint && npm run format:check",
+    "install:browsers": "playwright install chromium",
+    "report:allure": "allure generate reports/allure-results --clean --open",
+    "report:allure:generate": "allure generate reports/allure-results --clean",
+    "report:allure:serve": "allure serve reports/allure-results",
+    "report:playwright": "playwright show-report reports/playwright-report"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.0",
+    "@types/node": "20.19.43",
+    "allure": "3.22.1",
+    "allure-js-commons": "3.16.0",
+    "allure-playwright": "3.16.0",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}
